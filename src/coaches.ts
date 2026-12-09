@@ -127,11 +127,11 @@ export const staff: StaffCoach[] = [
   {
     name: 'Juliauna Hayward',
     title: 'Performance Coach',
-    creds: 'Certified Personal Trainer',
+    creds: 'NASM-CPT',
     photo: '/photos/juliauna-hayward.webp',
     bio: [
-      'Juliauna brings 18 years of soccer, including four years at the Division I level, to the floor at Ad Astra. That background drives the coaching: build strength first, then turn it into speed and endurance that hold up late in a game.',
-      'As a certified personal trainer, Juliauna helps every athlete train with purpose and bring out the best athlete in themselves.',
+      'Juliauna brings 18 years of soccer, including four years of Division I soccer at Georgia and Colorado, to the floor at Ad Astra. That background drives the coaching: build strength first, then turn it into speed and endurance that hold up late in a game.',
+      'As a NASM Certified Personal Trainer, Juliauna helps every athlete train with purpose and bring out the best athlete in themselves.',
     ],
   },
 ];
