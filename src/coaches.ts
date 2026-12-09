@@ -118,3 +118,20 @@ export const certifications = [
   { short: 'CAPEC', name: 'Certified Athletic Performance Enhancement Coach' },
   { short: 'PRIMAL', name: 'PRIMAL Certification' },
 ];
+
+// Coaching staff shown under "Coaching staff" on the Coaches page. Add a coach by adding an entry here.
+// Photo: 800x1000 (4:5) webp in public/photos/. Only list a coach once they have OK'd their name, photo and bio.
+export type StaffCoach = { name: string; title: string; creds?: string; photo?: string; instagram?: string; bio: string[] };
+
+export const staff: StaffCoach[] = [
+  {
+    name: 'Juliauna Hayward',
+    title: 'Performance Coach',
+    creds: 'Certified Personal Trainer',
+    photo: '/photos/juliauna-hayward.webp',
+    bio: [
+      'Juliauna brings 18 years of soccer, including four years at the Division I level, to the floor at Ad Astra. That background drives the coaching: build strength first, then turn it into speed and endurance that hold up late in a game.',
+      'As a certified personal trainer, Juliauna helps every athlete train with purpose and bring out the best athlete in themselves.',
+    ],
+  },
+];
