@@ -4,7 +4,7 @@ import CtaBand from '../components/CtaBand.astro';
 import ProofStrip from '../components/ProofStrip.astro';
 import Carousel from '../components/Carousel.astro';
 import { gallery } from '../gallery';
-import { headCoach as c, proAthletes, developmentAthletes, programs, career, certifications, staff } from '../coaches';
+import { headCoach as c, proAthletes, developmentAthletes, programs, career, certifications, staff, coachSlug } from '../coaches';
 import { site } from '../site.config';
 
 const person = {
@@ -30,7 +30,7 @@ const staffSchema = staff.map((s) => ({
   description={`Meet ${c.name}, ${c.creds}: ${c.years} years coaching athletes from youth to the NFL and MLB, including 200+ NFL Combine and Pro Day athletes.`}
   schema={[person, ...staffSchema]}
 >
-  <section class="section section--glow">
+  <section class="section section--glow coach-anchor" id={coachSlug(c.name)}>
     <div class="wrap coach">
       <div class="coach__photo">
         {c.photo
@@ -144,7 +144,7 @@ const staffSchema = staff.map((s) => ({
         </div>
         <div class="staff">
           {staff.map((s) => (
-            <article class="staff__card card">
+            <article class="staff__card card coach-anchor" id={coachSlug(s.name)}>
               <div class="staff__photo">
                 {s.photo
                   ? <img src={s.photo} alt={s.name} width="400" height="500" loading="lazy" />
@@ -202,6 +202,7 @@ const staffSchema = staff.map((s) => ({
   .certs li { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
   .certs strong { font-family: var(--display); color: var(--green-bright); min-width: 64px; }
   .certs span { color: var(--steel-muted); font-size: .92rem; }
+  .coach-anchor { scroll-margin-top: 96px; }
   .staff { display: grid; gap: 24px; max-width: 980px; margin: 0 auto; }
   .staff__card { display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: center; }
   .staff__photo img { width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--line); display: block; }
