@@ -135,3 +135,9 @@ export const staff: StaffCoach[] = [
     ],
   },
 ];
+
+// Anchor id for a coach on the Coaches page, e.g. 'juliauna-hayward'.
+export const coachSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Every coach, head coach first. The header's Coaches menu is built from this.
+export const allCoaches = [headCoach, ...staff].map((c) => ({ name: c.name, href: `/coaches/#${coachSlug(c.name)}` }));

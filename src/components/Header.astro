@@ -1,5 +1,6 @@
 ---
 import { sports } from '../sports';
+import { allCoaches } from '../coaches';
 type NavItem = { href: string; label: string; match?: string; children?: { href: string; label: string }[] };
 const nav: NavItem[] = [
   { href: '/schedule/', label: 'Schedule' },
@@ -11,7 +12,7 @@ const nav: NavItem[] = [
     { href: '/adults/personal-training/', label: 'Personal Training' },
     { href: '/adults/personal-training/#waitlist', label: 'Adult Program Waitlist' },
   ] },
-  { href: '/coaches/', label: 'Coaches' },
+  { href: '/coaches/', label: 'Coaches', children: allCoaches.map((c) => ({ href: c.href, label: c.name })) },
   { href: '/start/', label: 'Contact' },
 ];
 const path = Astro.url.pathname;
