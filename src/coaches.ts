@@ -130,7 +130,7 @@ export const staff: StaffCoach[] = [
     creds: 'NASM-CPT',
     photo: '/photos/juliauna-hayward.webp',
     bio: [
-      'Juliauna brings 18 years of soccer, including four years of Division I soccer at Georgia and Colorado, to the floor at Ad Astra. That background drives the coaching: build strength first, then turn it into speed and endurance that hold up late in a game.',
+      'Juliauna brings 18 years in the game, including four years of Division I soccer at Georgia and Colorado, to the floor at Ad Astra. That background drives the coaching: build strength first, then turn it into speed and endurance that hold up late in a game.',
       'As a NASM Certified Personal Trainer, Juliauna helps every athlete train with purpose and bring out the best athlete in themselves.',
     ],
   },
