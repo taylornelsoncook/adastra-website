@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ScheduleTable from '../components/ScheduleTable.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
 import PackageCards from '../components/PackageCards.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { schedule } from '../site.config';
@@ -17,6 +18,12 @@ import { schedule } from '../site.config';
         <p class="lead">Find your group, pick a package, and book your sessions.</p>
       </div>
       <ScheduleTable />
+    </div>
+  </section>
+
+  <section class="section section--glow" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <NewsletterSignup title="Never miss a change" text="Get class time changes, cancellations and holiday hours by email. Only when something changes." />
     </div>
   </section>
 
