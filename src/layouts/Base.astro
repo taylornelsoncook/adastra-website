@@ -8,9 +8,10 @@ interface Props {
   title?: string;
   description?: string;
   schema?: object[];
+  footerSignup?: boolean; // false hides the email signup in the footer (home shows it higher up)
   noindex?: boolean; // hidden page: keep it out of Google (also excluded from the sitemap in astro.config.mjs)
 }
-const { title, description = site.description, schema = [], noindex = false } = Astro.props;
+const { title, description = site.description, schema = [], noindex = false, footerSignup = true } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Athlete Training in Englewood, CO`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const loc = site.location;
@@ -66,6 +67,6 @@ const business = {
   <body>
     <Header />
     <main id="main"><slot /></main>
-    <Footer />
+    <Footer signup={footerSignup} />
   </body>
 </html>
