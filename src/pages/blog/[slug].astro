@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { render } from 'astro:content';
+import { publishedPosts, typeLabel, formatDate, type Post } from '../../lib/posts';
+import { site } from '../../site.config';
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+const d = post.data;
+const url = new URL(`/blog/${post.id}/`, site.url).href;
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.description,
+  datePublished: d.date.toISOString(),
+  author: { '@type': 'Person', name: d.author },
+  publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: `${site.url}/brand/icon-512.png` } },
+  mainEntityOfPage: url,
+  image: d.image ? new URL(d.image, site.url).href : `${site.url}/brand/og.jpg`,
+};
+---
+<Base title={d.title} description={d.description} schema={[articleSchema]} footerSignup={false}>
+  <article class="section section--glow">
+    <div class="wrap post">
+      <p class="post__back"><a href="/blog/">Newsletter & Blog</a></p>
+      <p class="post__meta"><span class="post__type">{typeLabel(d.type)}</span> · <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time> · {d.author}</p>
+      <h1 class="metal post__title">{d.title}</h1>
+      {d.image && <img src={d.image} alt={d.imageAlt ?? ''} class="post__hero" width="1200" height="750" />}
+      <div class="post__body"><Content /></div>
+    </div>
+  </article>
+
+  <section class="section section--glow" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <NewsletterSignup title="Get the Ad Astra Weekly" text="This week's schedule, what we are training and why, and anything you need to act on. One email a week." />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .post { max-width: 760px; }
+  .post__back a { font-weight: 600; text-decoration: none; }
+  .post__back a::before { content: '← '; }
+  .post__meta { font-size: .9rem; color: var(--steel-dim); margin: 24px 0 12px; }
+  .post__type { color: var(--green-bright); font-weight: 600; text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; }
+  .post__title { font-size: clamp(2rem, 4.6vw, 3.2rem); margin-bottom: 28px; }
+  .post__hero { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-md); margin-bottom: 32px; }
+  .post__body { font-size: 1.08rem; line-height: 1.75; }
+  .post__body :global(h2) { font-size: 1.6rem; margin: 40px 0 14px; }
+  .post__body :global(h3) { font-size: 1.2rem; margin: 28px 0 10px; }
+  .post__body :global(ul), .post__body :global(ol) { padding-left: 1.3em; margin: 0 0 18px; }
+  .post__body :global(li) { margin-bottom: 8px; }
+  .post__body :global(strong) { color: #fff; }
+  .post__body :global(blockquote) { margin: 24px 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--green); color: var(--steel-muted); }
+  .post__body :global(img) { border-radius: var(--radius-sm); margin: 24px 0; }
+</style>
