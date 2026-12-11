@@ -1,0 +1,48 @@
+---
+import { newsletter } from '../site.config';
+interface Props { compact?: boolean; title?: string; text?: string }
+const {
+  compact = false,
+  title = 'Get schedule updates',
+  text = 'Class time changes, cancellations and holiday hours, by email. Only when something changes.',
+} = Astro.props;
+const action = `https://app.kit.com/forms/${newsletter.formId}/subscriptions`;
+---
+{newsletter.formId && (
+  <div class:list={['nl', { 'nl--compact': compact }]} id={compact ? undefined : 'updates'}>
+    <div class="nl__copy">
+      <h2 class:list={['nl__title', { metal: !compact }]}>{title}</h2>
+      <p class="muted">{text}</p>
+    </div>
+    <form class="nl__form" action={action} method="post">
+      <label class="nl__field">
+        <span class="sr-only">Athlete first name</span>
+        <input name="fields[first_name]" required autocomplete="off" placeholder="Athlete first name" />
+      </label>
+      <label class="nl__field">
+        <span class="sr-only">Email</span>
+        <input type="email" name="email_address" required autocomplete="email" placeholder="Email address" />
+      </label>
+      <button type="submit" class="btn btn--primary">Get updates</button>
+    </form>
+    <p class="nl__fine">Unsubscribe anytime. We never share your email.</p>
+  </div>
+)}
+
+<style>
+  .nl { display: grid; gap: 16px; max-width: 640px; margin: 0 auto; text-align: center; }
+  .nl__title { margin: 0 0 6px; }
+  .nl__copy p { margin: 0; }
+  .nl__form { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .nl__field { flex: 1 1 200px; }
+  .nl__field input {
+    width: 100%; padding: 13px 14px; border-radius: 8px; font: inherit;
+    background: #0d1511; color: var(--steel); border: 1px solid var(--line);
+  }
+  .nl__field input:focus { border-color: var(--green-bright); outline: none; }
+  .nl__fine { margin: 0; font-size: 0.8rem; color: var(--steel-dim); }
+  .nl--compact { max-width: none; text-align: left; margin: 0; }
+  .nl--compact .nl__title { font-size: 1rem; text-transform: uppercase; letter-spacing: .08em; }
+  .nl--compact .nl__form { justify-content: flex-start; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>

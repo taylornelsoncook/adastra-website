@@ -228,3 +228,11 @@ export const legacy = {
   ],
   partnerPTs: ['Edward Benitez', 'Megan Wardyn'],
 };
+
+// Email list for schedule updates (Kit). Signups land in Kit under this form.
+// formId is public; it comes from the "Ad Astra schedule updates signup" page in Kit.
+// signupUrl is Kit's hosted signup page, handy to share by text or Instagram.
+export const newsletter = {
+  formId: '10318083',
+  signupUrl: 'https://as-astra-human-performance.kit.com/3e4a90e788',
+};
