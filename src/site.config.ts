@@ -234,5 +234,6 @@ export const legacy = {
 // signupUrl is Kit's hosted signup page, handy to share by text or Instagram.
 export const newsletter = {
   formId: '10318083',
+  websiteTagId: '27226032', // Kit tag "Website": marks people who signed up on this site
   signupUrl: 'https://as-astra-human-performance.kit.com/3e4a90e788',
 };

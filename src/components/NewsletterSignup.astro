@@ -15,13 +15,22 @@ const action = `https://app.kit.com/forms/${newsletter.formId}/subscriptions`;
       <p class="muted">{text}</p>
     </div>
     <form class="nl__form" action={action} method="post">
+      {newsletter.websiteTagId && <input type="hidden" name="tags[]" value={newsletter.websiteTagId} />}
       <label class="nl__field">
         <span class="sr-only">Athlete first name</span>
         <input name="fields[first_name]" required autocomplete="off" placeholder="Athlete first name" />
       </label>
       <label class="nl__field">
+        <span class="sr-only">Last name</span>
+        <input name="fields[last_name]" required autocomplete="family-name" placeholder="Last name" />
+      </label>
+      <label class="nl__field">
         <span class="sr-only">Email</span>
         <input type="email" name="email_address" required autocomplete="email" placeholder="Email address" />
+      </label>
+      <label class="nl__field">
+        <span class="sr-only">Phone</span>
+        <input type="tel" name="fields[phone]" autocomplete="tel" placeholder="Phone (optional)" />
       </label>
       <button type="submit" class="btn btn--primary">Get updates</button>
     </form>
@@ -34,7 +43,10 @@ const action = `https://app.kit.com/forms/${newsletter.formId}/subscriptions`;
   .nl__title { margin: 0 0 6px; }
   .nl__copy p { margin: 0; }
   .nl__form { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-  .nl__field { flex: 1 1 200px; }
+  .nl__field { flex: 1 1 calc(50% - 5px); min-width: 180px; }
+  .nl__form .btn { flex: 1 1 100%; }
+  .nl--compact .nl__field { flex: 1 1 180px; }
+  .nl--compact .nl__form .btn { flex: 0 0 auto; }
   .nl__field input {
     width: 100%; padding: 13px 14px; border-radius: 8px; font: inherit;
     background: #0d1511; color: var(--steel); border: 1px solid var(--line);
