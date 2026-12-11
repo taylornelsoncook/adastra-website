@@ -1,6 +1,8 @@
 ---
 import { site } from '../site.config';
 import NewsletterSignup from './NewsletterSignup.astro';
+import { publishedPosts } from '../lib/posts';
+const hasPosts = (await publishedPosts()).length > 0;
 interface Props { signup?: boolean }
 const { signup = true } = Astro.props;
 const year = new Date().getFullYear();
@@ -28,6 +30,7 @@ const year = new Date().getFullYear();
       <li><a href="/coaches/">Coaches</a></li>
       <li><a href="/about/">About</a></li>
       <li><a href="/faq/">FAQ</a></li>
+      {hasPosts && <li><a href="/blog/">Newsletter & Blog</a></li>}
       <li><a href="/start/">Contact</a></li>
       <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
       {site.instagram && <li><a href={site.instagram} rel="noopener">Instagram</a></li>}

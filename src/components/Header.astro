@@ -1,6 +1,9 @@
 ---
 import { sports } from '../sports';
 import { allCoaches } from '../coaches';
+import { publishedPosts } from '../lib/posts';
+// The Blog tab only appears once at least one post is published, so the site never shows an empty blog.
+const hasPosts = (await publishedPosts()).length > 0;
 type NavItem = { href: string; label: string; match?: string; children?: { href: string; label: string }[] };
 const nav: NavItem[] = [
   { href: '/schedule/', label: 'Schedule' },
@@ -13,6 +16,7 @@ const nav: NavItem[] = [
     { href: '/adults/personal-training/#waitlist', label: 'Adult Program Waitlist' },
   ] },
   { href: '/coaches/', label: 'Coaches', children: allCoaches.map((c) => ({ href: c.href, label: c.name })) },
+  ...(hasPosts ? [{ href: '/blog/', label: 'Blog' }] : []),
   { href: '/start/', label: 'Contact' },
 ];
 const path = Astro.url.pathname;
