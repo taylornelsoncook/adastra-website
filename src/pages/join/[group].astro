@@ -11,8 +11,8 @@ const { g } = Astro.props;
 const tagIds = [g.tagId, newsletter.qrTagId].filter(Boolean) as string[];
 ---
 <Base
-  title={`${g.name} Updates`}
-  description={`Sign up for Ad Astra ${g.name} schedule updates: class changes, cancellations and news by email.`}
+  title={`Register Your Interest: ${g.name}`}
+  description={`Register your interest in Ad Astra ${g.name} training. We'll email you details, schedule changes and news.`}
   footerSignup={false}
   noindex
 >
@@ -20,10 +20,10 @@ const tagIds = [g.tagId, newsletter.qrTagId].filter(Boolean) as string[];
     <div class="wrap">
       <div class="center" style="margin-bottom:32px">
         <span class="eyebrow">{g.name}</span>
-        <h1 class="metal">Get {g.name} updates.</h1>
+        <h1 class="metal">Register your interest.</h1>
         <p class="lead">{g.blurb}</p>
       </div>
-      <NewsletterSignup title="Sign up" text="One email a week, plus anything urgent. Check your inbox to confirm." tagIds={tagIds} />
+      <NewsletterSignup title="Register here" text="We'll email you details and updates. Check your inbox to confirm." button="Register interest" tagIds={tagIds} />
     </div>
   </section>
 </Base>
