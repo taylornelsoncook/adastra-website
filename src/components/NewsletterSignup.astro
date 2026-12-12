@@ -2,12 +2,14 @@
 import { newsletter } from '../site.config';
 interface Props {
   compact?: boolean; title?: string; text?: string;
+  button?: string;
   tagIds?: string[]; // Kit tags to add on signup; defaults to the "Website" tag
 }
 const {
   compact = false,
   title = 'Get schedule updates',
   text = 'Class time changes, cancellations and holiday hours, by email. Only when something changes.',
+  button = 'Get updates',
   tagIds = newsletter.websiteTagId ? [newsletter.websiteTagId] : [],
 } = Astro.props;
 const action = `https://app.kit.com/forms/${newsletter.formId}/subscriptions`;
@@ -36,7 +38,7 @@ const action = `https://app.kit.com/forms/${newsletter.formId}/subscriptions`;
         <span class="sr-only">Phone</span>
         <input type="tel" name="fields[phone]" autocomplete="tel" placeholder="Phone (optional)" />
       </label>
-      <button type="submit" class="btn btn--primary">Get updates</button>
+      <button type="submit" class="btn btn--primary">{button}</button>
     </form>
     <p class="nl__fine">Unsubscribe anytime. We never share your email.</p>
   </div>
