@@ -236,4 +236,16 @@ export const newsletter = {
   formId: '10318083',
   websiteTagId: '27226032', // Kit tag "Website": marks people who signed up on this site
   signupUrl: 'https://as-astra-human-performance.kit.com/3e4a90e788',
+  qrTagId: '27296509', // Kit tag "QR Flyer": marks people who signed up from a printed QR code
 };
+
+// QR flyer signup pages: /join/<slug>/. Each page tags signups with its group in Kit
+// (plus "QR Flyer"). These URLs are printed on flyers, so never rename a slug.
+export const joinGroups = [
+  { slug: 'youth', name: 'Youth', tagId: '27296506',
+    blurb: 'Schedule changes, cancellations and news for Ad Astra youth athletes and their families.' },
+  { slug: 'middle-school', name: 'Middle School', tagId: '27296507',
+    blurb: 'Schedule changes, cancellations and news for Ad Astra middle school athletes and their families.' },
+  { slug: 'high-school', name: 'High School', tagId: '27296508',
+    blurb: 'Schedule changes, cancellations and news for Ad Astra high school athletes and their families.' },
+];

@@ -1,0 +1,29 @@
+---
+// QR flyer landing pages, one per group. Hidden from menus and Google; reached by scanning the flyer.
+import Base from '../../layouts/Base.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import { joinGroups, newsletter } from '../../site.config';
+
+export function getStaticPaths() {
+  return joinGroups.map((g) => ({ params: { group: g.slug }, props: { g } }));
+}
+const { g } = Astro.props;
+const tagIds = [g.tagId, newsletter.qrTagId].filter(Boolean) as string[];
+---
+<Base
+  title={`${g.name} Updates`}
+  description={`Sign up for Ad Astra ${g.name} schedule updates: class changes, cancellations and news by email.`}
+  footerSignup={false}
+  noindex
+>
+  <section class="section section--glow">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:32px">
+        <span class="eyebrow">{g.name}</span>
+        <h1 class="metal">Get {g.name} updates.</h1>
+        <p class="lead">{g.blurb}</p>
+      </div>
+      <NewsletterSignup title="Sign up" text="One email a week, plus anything urgent. Check your inbox to confirm." tagIds={tagIds} />
+    </div>
+  </section>
+</Base>
