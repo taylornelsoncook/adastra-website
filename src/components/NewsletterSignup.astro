@@ -1,10 +1,14 @@
 ---
 import { newsletter } from '../site.config';
-interface Props { compact?: boolean; title?: string; text?: string }
+interface Props {
+  compact?: boolean; title?: string; text?: string;
+  tagIds?: string[]; // Kit tags to add on signup; defaults to the "Website" tag
+}
 const {
   compact = false,
   title = 'Get schedule updates',
   text = 'Class time changes, cancellations and holiday hours, by email. Only when something changes.',
+  tagIds = newsletter.websiteTagId ? [newsletter.websiteTagId] : [],
 } = Astro.props;
 const action = `https://app.kit.com/forms/${newsletter.formId}/subscriptions`;
 ---
@@ -15,7 +19,7 @@ const action = `https://app.kit.com/forms/${newsletter.formId}/subscriptions`;
       <p class="muted">{text}</p>
     </div>
     <form class="nl__form" action={action} method="post">
-      {newsletter.websiteTagId && <input type="hidden" name="tags[]" value={newsletter.websiteTagId} />}
+      {tagIds.map((id) => <input type="hidden" name="tags[]" value={id} />)}
       <label class="nl__field">
         <span class="sr-only">Athlete first name</span>
         <input name="fields[first_name]" required autocomplete="off" placeholder="Athlete first name" />
