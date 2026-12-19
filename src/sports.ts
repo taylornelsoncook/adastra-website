@@ -33,7 +33,7 @@ export const sports: Sport[] = [
       { label: 'NFL athletes trained', items: proAthletes.nfl.slice(0, 10) },
       { label: 'Programs', items: ['Regis Jesuit Football', 'Arapahoe High School Football', 'Altus High School Football'] },
     ],
-    classes: ['High School Performance', 'College Commits'],
+    classes: ['High School Performance', 'College Commits', 'High School', 'College'],
     faqs: [
       { q: 'Do you train football players in season?', a: 'Yes. In season, training load comes down around games so players stay fast and fresh, then builds back up between games.' },
       { q: 'Can you help with combine and camp testing?', a: 'Yes. We coach the 40, shuttle and jumps, and we test them regularly so you know your numbers before camp.' },
@@ -73,7 +73,7 @@ export const sports: Sport[] = [
       { t: 'ACL and hamstring injury reduction', d: 'Landing, cutting and hamstring strength work shown in research to lower injury risk.' },
     ],
     proof: [{ label: 'Programs', items: ['Real Colorado Soccer', 'Colorado United'] }],
-    classes: ['High School Performance', 'College Commits'],
+    classes: ['High School Performance', 'College Commits', 'High School', 'College'],
     faqs: [
       { q: 'Will lifting make my soccer player slower or bulky?', a: 'No. Training is built for speed and durability, with loads chosen to make players faster and harder to knock off the ball.' },
       { q: 'Do you work around club schedules?', a: 'Yes. Training load is planned around games and tournaments so players are fresh when it counts.' },
@@ -93,7 +93,7 @@ export const sports: Sport[] = [
       { t: 'Strength in the off-season', d: 'Build the base in the off-season and keep it through the spring.' },
     ],
     proof: [{ label: 'MLB athletes trained', items: proAthletes.mlb }],
-    classes: ['High School Performance', 'College Commits'],
+    classes: ['High School Performance', 'College Commits', 'High School', 'College'],
     faqs: [
       { q: 'Do you train pitchers?', a: 'Yes. Pitchers get arm care, mobility and lower-body power work built around their throwing schedule.' },
       { q: 'When should baseball players train?', a: 'The off-season is the time to build strength and power. In season we maintain it so players stay strong into the summer.' },
@@ -113,7 +113,7 @@ export const sports: Sport[] = [
       { t: 'Knee and ankle durability', d: 'Landing mechanics and strength work to stay healthy on hard courts.' },
     ],
     proof: [{ label: 'Programs', items: ['Rock Canyon Basketball (state champions)'] }],
-    classes: ['High School Performance', 'College Commits'],
+    classes: ['High School Performance', 'College Commits', 'High School', 'College'],
     faqs: [
       { q: 'Can training really improve vertical jump?', a: 'Yes. Our head coach’s combine athletes averaged a 5.5 inch vertical improvement. Every athlete is tested so you see your own progress.' },
       { q: 'Do you train basketball players in season?', a: 'Yes, at a lower volume so legs stay fresh for games.' },
@@ -133,7 +133,7 @@ export const sports: Sport[] = [
       { t: 'Taper-aware planning', d: 'Dryland load planned around your meet and taper schedule.' },
     ],
     proof: [{ label: 'Programs', items: ['HRA Swim'] }],
-    classes: ['High School Performance', 'College Commits'],
+    classes: ['High School Performance', 'College Commits', 'High School', 'College'],
     faqs: [
       { q: 'Is dryland training worth it for swimmers?', a: 'Yes. Strength and power out of the water helps starts, turns and shoulder durability, as long as it is planned around pool training.' },
       { q: 'Will lifting affect my taper?', a: 'Dryland is planned around your meets so you are fresh when you taper.' },
@@ -153,7 +153,7 @@ export const sports: Sport[] = [
       { t: 'Hamstring durability', d: 'The strength work sprinters need to stay healthy at top speed.' },
     ],
     proof: [{ label: 'Results', items: ['200+ NFL Combine athletes prepared', '0.33s average 40-yard dash improvement', '+12 inch average broad jump improvement'] }],
-    classes: ['High School Performance', 'College Commits'],
+    classes: ['High School Performance', 'College Commits', 'High School', 'College'],
     faqs: [
       { q: 'Do you coach sprint technique?', a: 'Yes. Speed work is coached, timed and progressed, not just conditioning.' },
       { q: 'Can field event athletes train with you?', a: 'Yes. Jumpers and throwers get power and strength work built for their event.' },
@@ -173,7 +173,7 @@ export const sports: Sport[] = [
       { t: 'Back and joint health', d: 'Training that protects the lower back, hips and shoulders from the stress of repetitive swings.' },
     ],
     proof: [{ label: 'Certification', items: ['Titleist Performance Institute (TPI)', 'Certified Strength and Conditioning Specialist (CSCS)'] }],
-    classes: ['High School Performance', 'College Commits'],
+    classes: ['High School Performance', 'College Commits', 'High School', 'College'],
     faqs: [
       { q: 'Does strength training help golfers?', a: 'Yes. Speed comes from the ground up, so stronger, more powerful golfers swing faster. Training also lowers the wear on the back and hips.' },
       { q: 'Do I need to be a competitive golfer?', a: 'No. Junior, high school and college golfers are all welcome, and every program starts from a movement screen.' },

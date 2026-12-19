@@ -5,7 +5,7 @@ const spell = (d: string) => d.split('/').map((x) => dayNames[x] ?? x).join(', '
 ---
 <div class="sch">
   <table>
-    <caption class="sr">Weekly class schedule at {schedule.facility}</caption>
+    <caption class="sr">{schedule.heading} at {schedule.facility}</caption>
     <thead><tr><th scope="col">Days</th><th scope="col">Class</th><th scope="col">Time</th></tr></thead>
     <tbody>
       {schedule.classes.map((c) => (
@@ -17,6 +17,7 @@ const spell = (d: string) => d.split('/').map((x) => dayNames[x] ?? x).join(', '
       ))}
     </tbody>
   </table>
+  {schedule.note && <p class="sch__alert">{schedule.note}</p>}
   <p class="sch__note">Every class is <strong>{schedule.minutes} minutes</strong>, not 60.</p>
 </div>
 
@@ -36,6 +37,7 @@ const spell = (d: string) => d.split('/').map((x) => dayNames[x] ?? x).join(', '
   .sch__days abbr { text-decoration: none; letter-spacing: .16em; color: var(--green-bright); font-weight: 600; font-size: .9rem; }
   .sch__name { font: 700 1.15rem/1.3 var(--display); }
   .sch__time { font: 700 1.15rem/1.3 var(--display); color: var(--green-bright); white-space: nowrap; }
+  .sch__alert { margin-top: 20px; text-align: center; color: var(--green-bright); font-weight: 600; }
   .sch__note { margin-top: 20px; font: 600 1.25rem/1.4 var(--display); text-align: center; }
   .sch__note strong { color: var(--green-bright); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
