@@ -160,11 +160,28 @@ export const college = {
   per: '$300 for winter break',
 };
 
-// Weekly class schedule at Factum. Every class is 80 minutes.
+// Class schedule at Factum. Every class is 80 minutes.
+// HOLIDAY BREAK schedule is live (Dec 21 to Jan 2, from the owner's holiday flyer).
+// The regular November schedule is kept below as `regularSchedule`. When the new
+// winter schedule (starts Jan 4) arrives, put its classes here and reset the labels.
 export const schedule = {
   facility: 'Factum',
-  startsOn: 'November 1',
+  eyebrow: 'Dec 21 to Jan 2',
+  heading: 'Holiday break schedule',
+  note: 'Monday to Thursday only. We train Dec 24 and 31. New winter schedule starts Jan 4.',
   minutes: 80,
+  classes: [
+    { days: 'M/T/W/TH', name: 'College', time: '10:30 AM' },
+    { days: 'M/W', name: 'Kings 2032', time: '12:00 PM' },
+    { days: 'T/TH', name: 'Kings 2031', time: '12:00 PM' },
+    { days: 'M/W', name: 'High School', time: '1:20 PM' },
+    { days: 'T/TH', name: 'Youth Lacrosse', time: '1:20 PM' },
+  ],
+};
+
+// Regular schedule from November 1 (not shown while the holiday schedule is live).
+export const regularSchedule = {
+  startsOn: 'November 1',
   classes: [
     { days: 'M/T/W', name: 'College Commits', time: '7:00 AM' },
     { days: 'M/W/F', name: 'College Commits', time: '4:00 PM' },
@@ -188,7 +205,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'Where and when do classes run?',
-    a: 'Classes run at Factum on a weekly schedule: College Commits, High School Performance, Youth and High School Lacrosse, and Kings 2031 and 2032. See the Schedule page for days and times.',
+    a: 'Classes run at Factum on a set schedule by group: college, high school, youth and high school lacrosse, and Kings 2031 and 2032. Holiday and seasonal changes are posted on the Schedule page, which always shows the current days and times.',
   },
   {
     q: 'Can I train outside the facility?',
