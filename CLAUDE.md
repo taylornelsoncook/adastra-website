@@ -6,3 +6,4 @@
 - Voice: direct, calm, specific, like a good coach. No hype, no emoji.
 - Every page needs a title and description (SEO). FAQ page emits FAQPage schema from `faqs`.
 - Run `npm run build` before pushing; it must pass.
+- Newsletter & Blog: one Markdown file per post in `src/content/posts/` (schema in `src/content.config.ts`). `draft: true` keeps it off the site; the Blog nav tab only shows once a post is published. Never publish a post in the owner's voice without their approval.
