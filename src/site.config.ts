@@ -161,21 +161,23 @@ export const college = {
 };
 
 // Class schedule at Factum. Every class is 80 minutes.
-// HOLIDAY BREAK schedule is live (Dec 21 to Jan 2, from the owner's holiday flyer).
-// The regular November schedule is kept below as `regularSchedule`. When the new
-// winter schedule (starts Jan 4) arrives, put its classes here and reset the labels.
+// WINTER schedule is live (Jan 4 to Mar 2, 2027, from the owner's winter flyer;
+// owner renamed the Mon/Wed 4:00 "Elite" class to High School on 2027-01-02).
+// The November schedule is kept below as `regularSchedule`.
 export const schedule = {
   facility: 'Factum',
-  eyebrow: 'Dec 21 to Jan 2',
-  heading: 'Holiday break schedule',
-  note: 'Monday to Thursday only. We train Dec 24 and 31. New winter schedule starts Jan 4.',
+  eyebrow: 'Jan 4 to Mar 2',
+  heading: 'Winter class schedule',
+  note: 'Starts Monday, Jan 4.',
   minutes: 80,
   classes: [
-    { days: 'M/T/W/TH', name: 'College', time: '10:30 AM' },
-    { days: 'M/W', name: 'Kings 2032', time: '12:00 PM' },
-    { days: 'T/TH', name: 'Kings 2031', time: '12:00 PM' },
-    { days: 'M/W', name: 'High School', time: '1:20 PM' },
-    { days: 'T/TH', name: 'Youth Lacrosse', time: '1:20 PM' },
+    { days: 'M/T/W/TH', name: 'High School', time: '4:00 PM' },
+    { days: 'M/W', name: 'Youth', time: '4:40 PM' },
+    { days: 'M/W', name: 'Rush', time: '5:20 PM' },
+    { days: 'M/W', name: 'Rush', time: '6:00 PM' },
+    { days: 'M/W', name: 'Middle School', time: '6:40 PM' },
+    { days: 'T/TH', name: 'Kings 2032', time: '5:20 PM' },
+    { days: 'T/TH', name: 'Kings 2031', time: '6:40 PM' },
   ],
 };
 

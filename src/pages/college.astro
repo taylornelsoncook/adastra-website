@@ -44,7 +44,7 @@ const service = {
         {!college.buyUrl && <p class="muted small">{bookingNote}</p>}
         {college.per && <p class="muted per">{college.per}</p>}
       </div>
-      <div class="card sessions">
+      {sessions.length > 0 && <div class="card sessions">
         <span class="eyebrow">College Commits sessions</span>
         <ul>
           {sessions.map((c) => (
@@ -52,7 +52,7 @@ const service = {
           ))}
         </ul>
         <p class="muted small">Every session is {schedule.minutes} minutes, not 60. <a href="/schedule/">Full schedule</a></p>
-      </div>
+      </div>}
     </div>
   </section>
 
